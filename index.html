@@ -1,0 +1,751 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAMZA ARCADE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Russo+One&display=swap');
+
+:root {
+  --red:#ff4057;
+  --aqua:#38d9d0;
+  --ink:#20232b;
+  --paper:#fffdf7;
+  --yellow:#ffe36e;
+  --muted:#747780;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  color:var(--ink);
+  font-family:'Fredoka',sans-serif;
+  background:
+    radial-gradient(#20232b18 1px,transparent 1px),
+    var(--paper);
+  background-size:16px 16px;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:17px 5%;
+  background:#fff;
+  border-bottom:4px solid var(--ink);
+}
+
+.logo {
+  font-family:'Russo One',sans-serif;
+  font-size:27px;
+}
+
+.logo span { color:var(--red); }
+
+.status {
+  background:var(--aqua);
+  border:2px solid var(--ink);
+  padding:8px 14px;
+  border-radius:8px;
+  font-weight:700;
+  box-shadow:3px 3px var(--ink);
+  font-size:13px;
+}
+
+main {
+  max-width:1250px;
+  margin:auto;
+  padding:28px 20px;
+}
+
+.hero {
+  background:var(--yellow);
+  border:3px solid var(--ink);
+  box-shadow:7px 7px var(--ink);
+  padding:25px;
+  border-radius:15px;
+  margin-bottom:28px;
+}
+
+.hero h1 {
+  font-family:'Russo One',sans-serif;
+  font-size:clamp(30px,5vw,52px);
+  margin:0;
+  line-height:1.1;
+}
+
+.hero p { margin-bottom:0; }
+
+.layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 290px;
+  gap:22px;
+}
+
+.panel {
+  background:#fff;
+  border:3px solid var(--ink);
+  border-radius:14px;
+  box-shadow:5px 5px var(--ink);
+  padding:18px;
+  margin-bottom:20px;
+}
+
+.panel h2 {
+  font-family:'Russo One',sans-serif;
+  font-size:18px;
+  margin:0 0 15px;
+}
+
+.screen {
+  position:relative;
+  height:470px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#161923;
+  border:4px solid var(--ink);
+  border-radius:12px;
+  overflow:hidden;
+}
+
+#game {
+  position:absolute;
+  inset:0;
+  z-index:2;
+}
+
+#game iframe {
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  background:#111;
+}
+
+#message {
+  position:relative;
+  z-index:1;
+  text-align:center;
+  color:white;
+  padding:20px;
+  pointer-events:none;
+}
+
+#message h2 {
+  font-family:'Russo One',sans-serif;
+  font-size:24px;
+}
+
+.screen:fullscreen {
+  width:100%;
+  height:100%;
+  border:0;
+  border-radius:0;
+}
+
+.controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+}
+
+button, select, .upload {
+  font:700 15px 'Fredoka',sans-serif;
+  color:var(--ink);
+  background:#fff;
+  border:2px solid var(--ink);
+  border-radius:8px;
+  padding:11px 14px;
+  cursor:pointer;
+  box-shadow:3px 3px var(--ink);
+  transition:transform .12s,box-shadow .12s;
+}
+
+button:hover, .upload:hover {
+  transform:translate(-1px,-1px);
+  box-shadow:4px 4px var(--ink);
+}
+
+button:active {
+  transform:translate(2px,2px);
+  box-shadow:1px 1px var(--ink);
+}
+
+button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.red {
+  background:var(--red);
+  color:white;
+}
+
+.aqua { background:var(--aqua); }
+.yellow { background:var(--yellow); }
+
+.upload {
+  display:inline-block;
+  background:var(--yellow);
+}
+
+input[type=file] {
+  position:absolute;
+  width:1px;
+  height:1px;
+  opacity:0;
+}
+
+input:focus-visible + .upload {
+  outline:3px solid var(--red);
+}
+
+select {
+  width:100%;
+  background:#fff;
+}
+
+.field-label {
+  display:block;
+  font-weight:700;
+  margin:12px 0 7px;
+}
+
+.small {
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.system-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+
+.system-card {
+  background:#fff;
+  border:2px solid var(--ink);
+  border-radius:9px;
+  padding:10px;
+  text-align:center;
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:2px 2px var(--ink);
+}
+
+.system-card.active {
+  background:var(--aqua);
+  transform:translate(-1px,-1px);
+  box-shadow:3px 3px var(--ink);
+}
+
+.key {
+  display:inline-block;
+  border:2px solid var(--ink);
+  padding:4px 8px;
+  margin:3px;
+  border-radius:5px;
+  font-size:12px;
+  background:#fff;
+}
+
+.notice {
+  background:#fff8d9;
+  border:2px dashed #d5a900;
+  padding:12px;
+  border-radius:9px;
+  font-size:13px;
+  line-height:1.5;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  font-weight:600;
+}
+
+@media(max-width:800px) {
+  .layout { grid-template-columns:1fr; }
+  .screen { height:320px; }
+}
+
+@media(max-width:480px) {
+  main { padding:20px 12px; }
+  .panel { padding:13px; }
+  .screen { height:260px; }
+  .controls button { flex:1; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">HAMZA <span>ARCADE</span></div>
+  <div class="status" id="status">● READY TO PLAY</div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <h1>INSERT COIN.<br>START PLAYING!</h1>
+    <p>Your personal retro gaming zone. Seven classic systems. One arcade.</p>
+  </section>
+
+  <div class="layout">
+
+    <section>
+
+      <div class="panel">
+        <h2>🎮 GAME SCREEN</h2>
+
+        <div class="screen" id="screen">
+          <div id="game"></div>
+
+          <div id="message">
+            <h2>READY PLAYER?</h2>
+            <p>Select a system and load your game.</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="red" id="fullscreenBtn">⛶ Full Screen</button>
+          <button class="aqua" id="stopBtn">■ Stop Game</button>
+          <button class="yellow" id="reloadBtn">↻ Reload</button>
+        </div>
+
+        <p class="small">
+          Tip: Click inside the game screen to activate keyboard controls.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>📂 LOAD YOUR GAME</h2>
+
+        <label class="field-label" for="systemSelect">Choose Gaming System</label>
+
+        <select id="systemSelect">
+          <option value="nes">Nintendo NES</option>
+          <option value="snes">Super Nintendo SNES</option>
+          <option value="gb">Game Boy / Game Boy Color</option>
+          <option value="gba">Game Boy Advance</option>
+          <option value="segaMD">Sega Genesis / Mega Drive</option>
+          <option value="n64">Nintendo 64</option>
+          <option value="arcade">Arcade / FinalBurn Neo</option>
+        </select>
+
+        <p class="small" id="fileTypes">
+          Supported files: .nes, .unf, .unif, .fds
+        </p>
+
+        <input type="file" id="romInput" accept=".nes,.unf,.unif,.fds">
+        <label class="upload" for="romInput">＋ Choose ROM File</label>
+
+        <p id="fileName" class="small">No game selected.</p>
+
+        <div class="controls">
+          <button class="red" id="playBtn">▶ PLAY GAME</button>
+          <button class="aqua" id="clearBtn">Clear File</button>
+        </div>
+
+        <p class="small">
+          Use game files you are legally entitled to use. This website does not include ROMs.
+        </p>
+      </div>
+
+    </section>
+
+    <aside>
+
+      <div class="panel">
+        <h2>🕹️ SYSTEMS</h2>
+
+        <div class="system-grid">
+          <button class="system-card active" data-system="nes">NES</button>
+          <button class="system-card" data-system="snes">SNES</button>
+          <button class="system-card" data-system="gb">GB / GBC</button>
+          <button class="system-card" data-system="gba">GBA</button>
+          <button class="system-card" data-system="segaMD">GENESIS</button>
+          <button class="system-card" data-system="n64">N64</button>
+          <button class="system-card" data-system="arcade">ARCADE</button>
+        </div>
+
+        <p class="small">
+          Select any system to change the supported ROM file types.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>⚙️ GAME SETTINGS</h2>
+
+        <label class="field-label" for="players">Players</label>
+        <select id="players">
+          <option value="1">1 Player</option>
+          <option value="2">2 Players</option>
+        </select>
+
+        <p class="small">
+          Multiplayer depends on the game and emulator core. This selector does not force a game to support two players.
+        </p>
+
+        <label class="field-label" for="volumeInfo">Emulator</label>
+        <p class="small" id="volumeInfo">EmulatorJS — Browser based</p>
+      </div>
+
+      <div class="panel">
+        <h2>⌨️ CONTROLS</h2>
+
+        <p><strong>Keyboard</strong></p>
+        <span class="key">Arrow Keys</span>
+        <span class="key">Z / X</span>
+        <span class="key">A / S</span>
+        <span class="key">Enter</span>
+        <span class="key">Space</span>
+
+        <p class="small">
+          Default controls can vary by system. Open the emulator's own settings for the exact key mapping.
+        </p>
+
+        <p><strong>Controller</strong></p>
+        <p class="small">
+          A compatible USB or Bluetooth gamepad may work if supported by your browser and emulator core.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>💡 ABOUT</h2>
+        <p class="small">
+          HAMZA ARCADE is a personal retro gaming frontend powered by EmulatorJS.
+          It loads emulator cores from the internet and runs your selected game file in the browser.
+        </p>
+        <div class="notice">
+          Internet is required to load EmulatorJS. Arcade games may need compatible ROM sets or additional BIOS files.
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</main>
+
+<footer>HAMZA ARCADE © 2026 — PLAY THE CLASSICS!</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const systems = {
+  nes: {
+    name: "Nintendo NES",
+    extensions: [".nes", ".unf", ".unif", ".fds"],
+    accept: ".nes,.unf,.unif,.fds"
+  },
+  snes: {
+    name: "Super Nintendo",
+    extensions: [".smc", ".sfc", ".fig", ".swc"],
+    accept: ".smc,.sfc,.fig,.swc"
+  },
+  gb: {
+    name: "Game Boy / Game Boy Color",
+    extensions: [".gb", ".gbc"],
+    accept: ".gb,.gbc"
+  },
+  gba: {
+    name: "Game Boy Advance",
+    extensions: [".gba"],
+    accept: ".gba"
+  },
+  segaMD: {
+    name: "Sega Genesis / Mega Drive",
+    extensions: [".md", ".gen", ".smd"],
+    accept: ".md,.gen,.smd"
+  },
+  n64: {
+    name: "Nintendo 64",
+    extensions: [".z64", ".n64", ".v64"],
+    accept: ".z64,.n64,.v64"
+  },
+  arcade: {
+    name: "Arcade / FinalBurn Neo",
+    extensions: [".zip"],
+    accept: ".zip"
+  }
+};
+
+const dataPath = "https://cdn.emulatorjs.org/stable/data/";
+
+let selectedROM = null;
+let gameBlobURL = null;
+let lastSystem = null;
+
+const statusBox = $("status");
+const message = $("message");
+const game = $("game");
+const screenBox = $("screen");
+
+function setStatus(text) {
+  statusBox.textContent = "● " + text;
+}
+
+function showMessage(title, description) {
+  message.innerHTML = `
+    <h2>${title}</h2>
+    <p>${description}</p>
+  `;
+  message.style.display = "block";
+}
+
+function getExtension(filename) {
+  const dot = filename.lastIndexOf(".");
+  return dot >= 0 ? filename.slice(dot).toLowerCase() : "";
+}
+
+function updateSystemUI() {
+  const system = $("systemSelect").value;
+  const info = systems[system];
+
+  $("fileTypes").textContent =
+    "Supported files: " + info.extensions.join(", ");
+
+  $("romInput").accept = info.accept;
+
+  document.querySelectorAll(".system-card").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.system === system
+    );
+  });
+}
+
+function selectSystem(system) {
+  if (!systems[system]) return;
+
+  $("systemSelect").value = system;
+  updateSystemUI();
+
+  selectedROM = null;
+  $("romInput").value = "";
+  $("fileName").textContent = "No game selected.";
+
+  setStatus("READY TO PLAY");
+}
+
+function removeGame() {
+  const frame = $("emulatorFrame");
+
+  if (frame) {
+    frame.src = "about:blank";
+    frame.remove();
+  }
+
+  if (gameBlobURL) {
+    URL.revokeObjectURL(gameBlobURL);
+    gameBlobURL = null;
+  }
+}
+
+function stopGame() {
+  removeGame();
+  showMessage("GAME STOPPED", "Choose another game to continue.");
+  setStatus("READY TO PLAY");
+}
+
+function startGame() {
+  if (!selectedROM) {
+    alert("Please choose a ROM file first.");
+    return;
+  }
+
+  const system = $("systemSelect").value;
+  const info = systems[system];
+  const extension = getExtension(selectedROM.name);
+
+  if (!info.extensions.includes(extension)) {
+    alert(
+      "This file does not match the selected system.\n\n" +
+      "Selected system: " + info.name + "\n" +
+      "File extension: " + extension
+    );
+    return;
+  }
+
+  removeGame();
+
+  const core = system;
+  const gameName = selectedROM.name.replace(/\.[^.]+$/, "");
+
+  gameBlobURL = URL.createObjectURL(selectedROM);
+
+  const safe = value =>
+    JSON.stringify(value).replace(/</g, "\\u003c");
+
+  const frame = document.createElement("iframe");
+
+  frame.id = "emulatorFrame";
+  frame.allow = "autoplay; fullscreen; gamepad";
+  frame.title = "HAMZA ARCADE Game";
+
+  frame.srcdoc = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body,#game {
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#111;
+}
+</style>
+</head>
+<body>
+
+<div id="game"></div>
+
+<script>
+window.EJS_player = "#game";
+window.EJS_core = ${safe(core)};
+window.EJS_gameUrl = ${safe(gameBlobURL)};
+window.EJS_gameName = ${safe(gameName)};
+window.EJS_pathtodata = ${safe(dataPath)};
+window.EJS_startOnLoaded = true;
+
+window.EJS_onGameStart = function() {
+  parent.postMessage("hamza-game-started", "*");
+};
+<\/script>
+
+<script
+  src="${dataPath}loader.js"
+  onerror="parent.postMessage('hamza-load-error','*')">
+<\/script>
+
+</body>
+</html>`;
+
+  game.appendChild(frame);
+  message.style.display = "none";
+
+  lastSystem = system;
+  setStatus("LOADING " + info.name.toUpperCase());
+
+  $("playBtn").disabled = true;
+
+  setTimeout(() => {
+    $("playBtn").disabled = false;
+  }, 5000);
+}
+
+window.addEventListener("message", event => {
+  const frame = $("emulatorFrame");
+
+  if (!frame || event.source !== frame.contentWindow) return;
+
+  if (event.data === "hamza-game-started") {
+    setStatus("GAME RUNNING");
+    frame.focus();
+  }
+
+  if (event.data === "hamza-load-error") {
+    removeGame();
+    showMessage(
+      "LOAD FAILED",
+      "Could not load EmulatorJS. Check your internet connection and try again."
+    );
+    setStatus("ERROR");
+  }
+});
+
+$("systemSelect").addEventListener("change", () => {
+  selectSystem($("systemSelect").value);
+});
+
+document.querySelectorAll(".system-card").forEach(button => {
+  button.addEventListener("click", () => {
+    selectSystem(button.dataset.system);
+  });
+});
+
+$("romInput").addEventListener("change", event => {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const extension = getExtension(file.name);
+  const detectedSystem = Object.keys(systems).find(system =>
+    systems[system].extensions.includes(extension)
+  );
+
+  // Automatically select a matching system when possible.
+  // ZIP is treated as Arcade because it is a common arcade ROM format.
+  if (detectedSystem) {
+    $("systemSelect").value = detectedSystem;
+    updateSystemUI();
+  }
+
+  const currentSystem = $("systemSelect").value;
+
+  if (!systems[currentSystem].extensions.includes(extension)) {
+    selectedROM = null;
+    $("fileName").textContent = "Unsupported file for selected system.";
+    alert("Please select a supported file for " + systems[currentSystem].name);
+    return;
+  }
+
+  selectedROM = file;
+  $("fileName").textContent =
+    "Selected: " + file.name + " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
+
+  setStatus("ROM SELECTED");
+});
+
+$("playBtn").addEventListener("click", startGame);
+
+$("stopBtn").addEventListener("click", stopGame);
+
+$("clearBtn").addEventListener("click", () => {
+  stopGame();
+  selectedROM = null;
+  $("romInput").value = "";
+  $("fileName").textContent = "No game selected.";
+});
+
+$("reloadBtn").addEventListener("click", () => {
+  if (!selectedROM) {
+    alert("Choose a game first.");
+    return;
+  }
+  startGame();
+});
+
+$("fullscreenBtn").addEventListener("click", async () => {
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else {
+      await screenBox.requestFullscreen();
+    }
+  } catch (error) {
+    alert("Fullscreen is not available in this browser.");
+  }
+});
+
+window.addEventListener("beforeunload", removeGame);
+
+updateSystemUI();
+</script>
+
+</body>
+</html>
